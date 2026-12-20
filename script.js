@@ -56,4 +56,59 @@
     var text='Hello, I want to enroll in the Agentic AI Engineer program.\nName: '+d.get('name')+'\nPhone: '+d.get('phone')+'\nMessage: '+(d.get('msg')||'-');
     window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank');
   });
+
+  // Course FAQ chat widget
+  var chatWidget=document.getElementById('chat-widget');
+  var chatToggle=document.getElementById('chat-toggle');
+  var chatClose=document.getElementById('chat-close');
+  var chatMessages=document.getElementById('chat-messages');
+  var chatForm=document.getElementById('chat-form');
+  var chatInput=document.getElementById('chat-input');
+
+  function setChatOpen(open){
+    chatWidget.hidden=!open;
+    chatToggle.setAttribute('aria-expanded',String(open));
+    chatToggle.setAttribute('aria-label',open?'Close course assistant':'Open course assistant');
+    if(open)chatInput.focus();
+  }
+
+  function addChatMessage(text,from){
+    var message=document.createElement('p');
+    message.className='chat-message '+(from==='user'?'user-message':'bot-message');
+    message.textContent=text;
+    chatMessages.appendChild(message);
+    chatMessages.scrollTop=chatMessages.scrollHeight;
+  }
+
+  function getChatReply(question){
+    var q=question.toLowerCase();
+    if(/fee|price|cost|pay|₹|rupee/.test(q))return 'The special enrollment fee is ₹9,999 (regularly ₹15,000). It includes live training, project reviews, notes, recordings, and the certificate.';
+    if(/duration|long|weeks|months|schedule|timing|batch/.test(q))return 'The program runs for 16 weeks (4 months), with live classes and project work. Contact us on WhatsApp for upcoming batch timings.';
+    if(/project|build|learn|curriculum|course|teach|cover/.test(q))return 'You will learn GenAI, RAG, agent tools, voice and multimodal workflows, and multi-agent systems. Projects include a RAG chatbot, shopping agent, voice assistant, and more.';
+    if(/enroll|register|join|seat|admission|contact|whatsapp|call/.test(q))return 'To ask about enrollment or reserve a seat, call or WhatsApp us at 8975934779. You can also use the WhatsApp button beside this chat.';
+    if(/certificate|certification/.test(q))return 'Yes. You will receive an Agentic AI Engineer certificate after completing the 16-week program and capstone.';
+    return 'I can answer questions about fees, duration, projects, and enrollment. For more details, please message us on WhatsApp at 8975934779.';
+  }
+
+  function sendChatQuestion(question){
+    var text=question.trim();
+    if(!text)return;
+    addChatMessage(text,'user');
+    addChatMessage(getChatReply(text),'bot');
+  }
+
+  chatToggle.addEventListener('click',function(){setChatOpen(chatWidget.hidden);});
+  chatClose.addEventListener('click',function(){setChatOpen(false);chatToggle.focus();});
+  chatForm.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    sendChatQuestion(chatInput.value);
+    chatInput.value='';
+    chatInput.focus();
+  });
+  chatWidget.querySelectorAll('[data-question]').forEach(function(button){
+    button.addEventListener('click',function(){sendChatQuestion(button.getAttribute('data-question'));});
+  });
+  document.addEventListener('keydown',function(ev){
+    if(ev.key==='Escape'&&!chatWidget.hidden){setChatOpen(false);chatToggle.focus();}
+  });
 })();

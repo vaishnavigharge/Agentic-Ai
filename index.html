@@ -32,6 +32,7 @@
   <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="15" width="6" height="6" rx="1"/><path d="M9 6h4a3 3 0 013 3v6"/></symbol>
   <symbol id="i-team" viewBox="0 0 24 24"><circle cx="12" cy="6" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="M12 9v3M9.5 14.5L7 16M14.5 14.5L17 16"/></symbol>
   <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H3c0 3 1 4 4 4M17 6h4c0 3-1 4-4 4M12 14v4M8 21h8M10 18h4"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="4"/><path d="M12 4v4M9 14h.01M15 14h.01M9 17h6M2 12v4M22 12v4"/><circle cx="12" cy="3" r="1"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M20 12a8 8 0 01-12 7l-4 1 1-4A8 8 0 1120 12zM9 9c0 3 3 6 6 6l1-1.5-2-1-1 .5c-1-.5-2-1.500-2.500-2.500l.5-1-1-2z"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
 </svg>
@@ -239,7 +240,30 @@
 </section>
 
 <footer class="site"><div class="container">&copy; <span id="yr"></span> Agentic AI Engineer Training Program &middot; Call / WhatsApp: 8975934779</div></footer>
-<a class="wa" href="https://wa.me/918975934779" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
+<section class="chat-widget" id="chat-widget" role="dialog" aria-label="Course assistant" hidden>
+  <div class="chat-head">
+    <span class="chat-avatar"><svg class="ic"><use href="#i-bot"/></svg></span>
+    <div><b>Course Assistant</b><small>Ask about the program</small></div>
+    <button class="chat-close" id="chat-close" type="button" aria-label="Close chat">&times;</button>
+  </div>
+  <div class="chat-messages" id="chat-messages" aria-live="polite" aria-relevant="additions">
+    <p class="chat-message bot-message">Hi! I can help with course fees, duration, projects, and enrollment. What would you like to know?</p>
+  </div>
+  <div class="chat-suggestions" aria-label="Suggested questions">
+    <button type="button" data-question="What is the course fee?">Course fee</button>
+    <button type="button" data-question="How long is the course?">Duration</button>
+    <button type="button" data-question="How can I enroll?">How to enroll</button>
+  </div>
+  <form class="chat-form" id="chat-form">
+    <label class="sr-only" for="chat-input">Your question</label>
+    <input id="chat-input" name="question" autocomplete="off" placeholder="Type your question..." required>
+    <button type="submit" aria-label="Send message"><svg class="ic"><use href="#i-rocket"/></svg></button>
+  </form>
+</section>
+<div class="floating-actions">
+  <button class="chat-toggle" id="chat-toggle" type="button" aria-label="Open course assistant" aria-controls="chat-widget" aria-expanded="false"><svg class="ic"><use href="#i-bot"/></svg></button>
+  <a class="wa" href="https://wa.me/918975934779" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic"><use href="#i-wa"/></svg></a>
+</div>
 
 <script src="script.js"></script>
 </body>
